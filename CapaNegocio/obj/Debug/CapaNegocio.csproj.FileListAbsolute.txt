@@ -1,0 +1,10 @@
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\bin\Debug\CapaNegocio.dll
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\bin\Debug\CapaNegocio.pdb
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\bin\Debug\CapaDatos.dll
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\bin\Debug\CapaDatos.pdb
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\bin\Debug\CapaDatos.dll.config
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\obj\Debug\CapaNegocio.csproj.AssemblyReference.cache
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\obj\Debug\CapaNegocio.csproj.CoreCompileInputs.cache
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\obj\Debug\CapaNego.81B9D119.Up2Date
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\obj\Debug\CapaNegocio.dll
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaNegocio\obj\Debug\CapaNegocio.pdb

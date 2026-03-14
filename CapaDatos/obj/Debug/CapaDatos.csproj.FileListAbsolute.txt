@@ -1,0 +1,7 @@
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaDatos\bin\Debug\CapaDatos.dll.config
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaDatos\bin\Debug\CapaDatos.dll
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaDatos\bin\Debug\CapaDatos.pdb
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaDatos\obj\Debug\CapaDatos.csproj.AssemblyReference.cache
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaDatos\obj\Debug\CapaDatos.csproj.CoreCompileInputs.cache
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaDatos\obj\Debug\CapaDatos.dll
+C:\Users\grace\OneDrive\Juan Carlos Aguas\Programacion II\Proyectos y codigos\CapaDatos\obj\Debug\CapaDatos.pdb

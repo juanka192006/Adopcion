@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="bd_adopcion_mascotas" Class="DataClasses1DataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=LAPTOP-588NS51Q\SQLSERVER2022;Initial Catalog=bd_adopcion_mascotas;Integrated Security=True;Encrypt=False" SettingsObjectName="CapaDatos.Properties.Settings" SettingsPropertyName="bd_adopcion_mascotasConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.adopciones" Member="adopciones">
+    <Type Name="adopciones">
+      <Column Name="id_adopcion" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="id_solicitud" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="fecha_adopcion" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="observaciones" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="contrato_url" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Association Name="adopciones_seguimiento" Member="seguimiento" ThisKey="id_adopcion" OtherKey="id_adopcion" Type="seguimiento" />
+      <Association Name="solicitudes_adopcion_adopciones" Member="solicitudes_adopcion" ThisKey="id_solicitud" OtherKey="id_solicitud" Type="solicitudes_adopcion" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.favoritos" Member="favoritos">
+    <Type Name="favoritos">
+      <Column Name="id_usuario" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="id_mascota" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="fecha_registro" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="mascotas_favoritos" Member="mascotas" ThisKey="id_mascota" OtherKey="id_mascota" Type="mascotas" IsForeignKey="true" />
+      <Association Name="usuarios_favoritos" Member="usuarios" ThisKey="id_usuario" OtherKey="id_usuario" Type="usuarios" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.fotos_mascota" Member="fotos_mascota">
+    <Type Name="fotos_mascota">
+      <Column Name="id_foto" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="id_mascota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="url_foto" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Association Name="mascotas_fotos_mascota" Member="mascotas" ThisKey="id_mascota" OtherKey="id_mascota" Type="mascotas" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mascota_temperamento" Member="mascota_temperamento">
+    <Type Name="mascota_temperamento">
+      <Column Name="id_mascota" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="id_temperamento" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="mascotas_mascota_temperamento" Member="mascotas" ThisKey="id_mascota" OtherKey="id_mascota" Type="mascotas" IsForeignKey="true" />
+      <Association Name="temperamento_mascota_temperamento" Member="temperamento" ThisKey="id_temperamento" OtherKey="id_temperamento" Type="temperamento" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mascota_vacuna" Member="mascota_vacuna">
+    <Type Name="mascota_vacuna">
+      <Column Name="id_mascota" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="id_vacuna" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="fecha_aplicacion" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Association Name="mascotas_mascota_vacuna" Member="mascotas" ThisKey="id_mascota" OtherKey="id_mascota" Type="mascotas" IsForeignKey="true" />
+      <Association Name="vacunas_mascota_vacuna" Member="vacunas" ThisKey="id_vacuna" OtherKey="id_vacuna" Type="vacunas" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.mascotas" Member="mascotas">
+    <Type Name="mascotas">
+      <Column Name="id_mascota" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="nombre" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="especie" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="raza" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="sexo" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="edad_aproximada" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tamano" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="color" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="estado_salud" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="estado_adopcion" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="descripcion" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="fecha_rescate" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="id_refugio" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="id_rescatador" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="estado" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="esterilizado" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="mascotas_favoritos" Member="favoritos" ThisKey="id_mascota" OtherKey="id_mascota" Type="favoritos" />
+      <Association Name="mascotas_fotos_mascota" Member="fotos_mascota" ThisKey="id_mascota" OtherKey="id_mascota" Type="fotos_mascota" />
+      <Association Name="mascotas_mascota_temperamento" Member="mascota_temperamento" ThisKey="id_mascota" OtherKey="id_mascota" Type="mascota_temperamento" />
+      <Association Name="mascotas_mascota_vacuna" Member="mascota_vacuna" ThisKey="id_mascota" OtherKey="id_mascota" Type="mascota_vacuna" />
+      <Association Name="mascotas_rescates" Member="rescates" ThisKey="id_mascota" OtherKey="id_mascota" Type="rescates" />
+      <Association Name="mascotas_solicitudes_adopcion" Member="solicitudes_adopcion" ThisKey="id_mascota" OtherKey="id_mascota" Type="solicitudes_adopcion" />
+      <Association Name="refugios_mascotas" Member="refugios" ThisKey="id_refugio" OtherKey="id_refugio" Type="refugios" IsForeignKey="true" />
+      <Association Name="usuarios_mascotas" Member="usuarios" ThisKey="id_rescatador" OtherKey="id_usuario" Type="usuarios" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.refugios" Member="refugios">
+    <Type Name="refugios">
+      <Column Name="id_refugio" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="nombre" Type="System.String" DbType="VarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="direccion" Type="System.String" DbType="VarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="telefono" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="correo" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="capacidad" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="estado" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="fecha_registro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="refugios_mascotas" Member="mascotas" ThisKey="id_refugio" OtherKey="id_refugio" Type="mascotas" />
+      <Association Name="refugios_usuarios" Member="usuarios" ThisKey="id_refugio" OtherKey="id_refugio" Type="usuarios" />
+    </Type>
+  </Table>
+  <Table Name="dbo.rescates" Member="rescates">
+    <Type Name="rescates">
+      <Column Name="id_rescate" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="fecha_rescate" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="lugar_rescate" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="descripcion" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="id_usuario_rescatador" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="id_mascota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="mascotas_rescates" Member="mascotas" ThisKey="id_mascota" OtherKey="id_mascota" Type="mascotas" IsForeignKey="true" />
+      <Association Name="usuarios_rescates" Member="usuarios" ThisKey="id_usuario_rescatador" OtherKey="id_usuario" Type="usuarios" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.seguimiento" Member="seguimiento">
+    <Type Name="seguimiento">
+      <Column Name="id_seguimiento" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="id_adopcion" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="fecha_visita" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="observaciones" Type="System.String" DbType="Text" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="estado_mascota" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Association Name="adopciones_seguimiento" Member="adopciones" ThisKey="id_adopcion" OtherKey="id_adopcion" Type="adopciones" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.solicitud_adopcion_detalle" Member="solicitud_adopcion_detalle">
+    <Type Name="solicitud_adopcion_detalle">
+      <Column Name="id_detalle" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="id_solicitud" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="tipo_vivienda" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="vivienda" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="tamano_espacio" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="tiene_patio" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="areas_seguras" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="donde_vivira" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="numero_personas" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="hay_ninos" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="otras_mascotas" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="alergias" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ha_tenido_mascotas" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="nivel_experiencia" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="mascota_anterior_fallecio" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ha_regalado_mascotas" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="puede_cubrir_gastos" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="medio_transporte" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="tamano_preferido" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="edad_preferida" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="nivel_energia_compatible" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="disposicion_adoptar" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="fecha_registro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="solicitudes_adopcion_solicitud_adopcion_detalle" Member="solicitudes_adopcion" ThisKey="id_solicitud" OtherKey="id_solicitud" Type="solicitudes_adopcion" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.solicitud_documentos" Member="solicitud_documentos">
+    <Type Name="solicitud_documentos">
+      <Column Name="id_documento" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="id_solicitud" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="tipo" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="archivo_url" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="fecha_subida" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="solicitudes_adopcion_solicitud_documentos" Member="solicitudes_adopcion" ThisKey="id_solicitud" OtherKey="id_solicitud" Type="solicitudes_adopcion" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.solicitudes_adopcion" Member="solicitudes_adopcion">
+    <Type Name="solicitudes_adopcion">
+      <Column Name="id_solicitud" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="id_usuario_adoptante" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="id_mascota" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="fecha_solicitud" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="estado" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Association Name="solicitudes_adopcion_adopciones" Member="adopciones" ThisKey="id_solicitud" OtherKey="id_solicitud" Type="adopciones" />
+      <Association Name="solicitudes_adopcion_solicitud_adopcion_detalle" Member="solicitud_adopcion_detalle" ThisKey="id_solicitud" OtherKey="id_solicitud" Type="solicitud_adopcion_detalle" />
+      <Association Name="solicitudes_adopcion_solicitud_documentos" Member="solicitud_documentos" ThisKey="id_solicitud" OtherKey="id_solicitud" Type="solicitud_documentos" />
+      <Association Name="mascotas_solicitudes_adopcion" Member="mascotas" ThisKey="id_mascota" OtherKey="id_mascota" Type="mascotas" IsForeignKey="true" />
+      <Association Name="usuarios_solicitudes_adopcion" Member="usuarios" ThisKey="id_usuario_adoptante" OtherKey="id_usuario" Type="usuarios" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.temperamento" Member="temperamento">
+    <Type Name="temperamento">
+      <Column Name="id_temperamento" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="tag" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Association Name="temperamento_mascota_temperamento" Member="mascota_temperamento" ThisKey="id_temperamento" OtherKey="id_temperamento" Type="mascota_temperamento" />
+    </Type>
+  </Table>
+  <Table Name="dbo.usuarios" Member="usuarios">
+    <Type Name="usuarios">
+      <Column Name="id_usuario" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="cedula" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
+      <Column Name="nombre" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="apellido" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="correo" Type="System.String" DbType="VarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="contrasena" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="telefono" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="direccion" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="foto_url" Type="System.String" DbType="VarChar(255)" CanBeNull="true" />
+      <Column Name="rol" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="estado" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="fecha_registro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="salt" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="intentos_fallidos" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="bloqueo_hasta" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="id_refugio" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ciudad" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Association Name="usuarios_favoritos" Member="favoritos" ThisKey="id_usuario" OtherKey="id_usuario" Type="favoritos" />
+      <Association Name="usuarios_mascotas" Member="mascotas" ThisKey="id_usuario" OtherKey="id_rescatador" Type="mascotas" />
+      <Association Name="usuarios_rescates" Member="rescates" ThisKey="id_usuario" OtherKey="id_usuario_rescatador" Type="rescates" />
+      <Association Name="usuarios_solicitudes_adopcion" Member="solicitudes_adopcion" ThisKey="id_usuario" OtherKey="id_usuario_adoptante" Type="solicitudes_adopcion" />
+      <Association Name="refugios_usuarios" Member="refugios" ThisKey="id_refugio" OtherKey="id_refugio" Type="refugios" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.vacunas" Member="vacunas">
+    <Type Name="vacunas">
+      <Column Name="id_vacuna" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="nombre" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="descripcion" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Association Name="vacunas_mascota_vacuna" Member="mascota_vacuna" ThisKey="id_vacuna" OtherKey="id_vacuna" Type="mascota_vacuna" />
+    </Type>
+  </Table>
+</Database>

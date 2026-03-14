@@ -1,0 +1,236 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="RepresentantesMaster.master.cs" Inherits="Proyecto_Integrador.Pages.Representates.RepresentantesMaster" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <title>Panel de Refugios</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+
+        :root{
+            --c-primary: #74ab8c;
+            --c-card: #cae6d7;
+            --c-secondary: #d4f3e2;
+            --c-accent: #e38424;
+            --c-accent-hover: #e9a057;
+            --c-accent-active: #d8710b;
+            --c-text: #193b29;
+            --c-muted: #c4c4c4;
+            --c-bg: #f5f5f5;
+            --c-contrast: #363636;
+            --c-disabled: #b0b0b0;
+        }
+
+        /* Sidebar items */
+        .sidebar-item-active{
+            background: rgba(116,171,140,.14);
+            color: var(--c-text);
+            font-weight: 700;
+            border-radius: 14px;
+            border: 1px solid rgba(116,171,140,.20);
+        }
+        .sidebar-item{
+            border-radius: 14px;
+            transition: all .18s ease;
+            color: #6b7280;
+        }
+        .sidebar-item:hover{
+            background: rgba(212,243,226,.55);
+            color: var(--c-text);
+        }
+
+        /* Search container */
+        .search-container{
+            background: rgba(245,245,245,.9);
+            border-radius: 14px;
+        }
+
+        /* Small icon button (header) */
+        .icon-btn{
+            width: 40px; height: 40px;
+            border-radius: 14px;
+            transition: .15s ease;
+            color: #6b7280;
+        }
+        .icon-btn:hover{
+            background: rgba(212,243,226,.60);
+            color: var(--c-text);
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+
+<body class="bg-[var(--c-bg)] text-[var(--c-text)]">
+<form id="form1" runat="server">
+    <div class="min-h-screen flex">
+
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white border-r border-gray-100 p-6 flex flex-col fixed h-full z-20">
+            <!-- Brand -->
+            <div class="flex items-center gap-3 mb-10 px-2">
+                <div class="w-10 h-10 rounded-xl flex items-center justify-center"
+                     style="background: rgba(116,171,140,.18); border: 1px solid rgba(116,171,140,.20);">
+                    <!-- Paw minimalist -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                         fill="none" stroke="var(--c-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 14c2.5 0 6 1.4 6 4.2 0 1.2-1 2.3-2.6 2.3H8.6C7 20.5 6 19.4 6 18.2 6 15.4 9.5 14 12 14Z"/>
+                        <path d="M8 10.5c0 1.1-.7 2-1.6 2S5 11.6 5 10.5s.7-2 1.4-2S8 9.4 8 10.5Z"/>
+                        <path d="M13 9.5c0 1.1-.7 2-1.5 2S10 10.6 10 9.5s.7-2 1.5-2S13 8.4 13 9.5Z"/>
+                        <path d="M19 10.5c0 1.1-.7 2-1.6 2S16 11.6 16 10.5s.7-2 1.4-2S19 9.4 19 10.5Z"/>
+                        <path d="M16.5 9c0 1-.6 1.8-1.4 1.8S13.8 10 13.8 9s.6-1.8 1.3-1.8S16.5 8 16.5 9Z"/>
+                    </svg>
+                </div>
+                <span class="font-extrabold text-lg tracking-tight text-[var(--c-text)]">Adopta un Peludo</span>
+            </div>
+
+            <nav class="flex-1 space-y-8">
+                <!-- Principal -->
+                <div>
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-4 px-4">Principal</p>
+                    <div class="space-y-1">
+
+                        <a id="lnkEstadisticas" runat="server" href="~/Pages/Representates/Rep_inicio.aspx"
+                           class="sidebar-item flex items-center gap-3 px-4 py-3">
+                            <!-- Pie Chart -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                            </svg>
+                            <span>Estadísticas</span>
+                        </a>
+
+                        <a id="lnkMascotasRep" runat="server" href="~/Pages/Representates/Manejo_Mascotas_Rep.aspx"
+                           class="sidebar-item flex items-center gap-3 px-4 py-3">
+                            <!-- Paw -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 14c2.5 0 6 1.4 6 4.2 0 1.2-1 2.3-2.6 2.3H8.6C7 20.5 6 19.4 6 18.2 6 15.4 9.5 14 12 14Z"/>
+                                <path d="M8 10.5c0 1.1-.7 2-1.6 2S5 11.6 5 10.5s.7-2 1.4-2S8 9.4 8 10.5Z"/>
+                                <path d="M13 9.5c0 1.1-.7 2-1.5 2S10 10.6 10 9.5s.7-2 1.5-2S13 8.4 13 9.5Z"/>
+                                <path d="M19 10.5c0 1.1-.7 2-1.6 2S16 11.6 16 10.5s.7-2 1.4-2S19 9.4 19 10.5Z"/>
+                            </svg>
+                            <span>Mascotas</span>
+                        </a>
+
+                        <a id="lnkSolicitudes" runat="server" href="~/Pages/Representates/Solicit_Adop_Rep.aspx"
+                           class="sidebar-item flex items-center gap-3 px-4 py-3">
+                            <!-- Clipboard -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 5h6"/>
+                                <path d="M9 3h6a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+                                <path d="M9 7h6"/>
+                            </svg>
+                            <span>Solicitudes</span>
+                        </a>
+
+                        <a id="lnkSeguimiento" runat="server" href="~/Pages/Representates/Seguimiento.aspx"
+                           class="sidebar-item flex items-center gap-3 px-4 py-3">
+                            <!-- Shield Heart -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="M12 8a2.5 2.5 0 0 0-2.5 2.5c0 3.5 2.5 5.5 2.5 5.5s2.5-2 2.5-5.5A2.5 2.5 0 0 0 12 8z"></path>
+                            </svg>
+                            <span>Seguimiento</span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Cuenta -->
+                <div>
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em] mb-4 px-4">Cuenta</p>
+                    <div class="space-y-1">
+
+                        <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click"
+                            CssClass="sidebar-item flex items-center gap-3 px-4 py-3 w-full text-left">
+                            <!-- Logout -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                <path d="M16 17l5-5-5-5"/>
+                                <path d="M21 12H9"/>
+                            </svg>
+                            <span>Cerrar sesión</span>
+                        </asp:LinkButton>
+
+                    </div>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col ml-64">
+
+            <!-- Header -->
+            <header class="h-20 bg-white/85 backdrop-blur-md sticky top-0 z-10 flex items-center justify-between px-8 border-b border-gray-100">
+                <div class="flex-1 max-w-md">
+                    <div class="search-container flex items-center px-4 py-2 text-gray-400
+                                focus-within:ring-2 focus-within:ring-[rgba(116,171,140,.25)]
+                                focus-within:bg-white border border-transparent
+                                focus-within:border-[rgba(116,171,140,.30)] transition-all">
+
+                        <!-- Search icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="mr-3">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="M21 21l-4.3-4.3"/>
+                        </svg>
+
+                        <input type="text" placeholder="Buscar..."
+                               class="bg-transparent border-none outline-none w-full text-sm text-[var(--c-text)] placeholder-gray-400" />
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-2">
+                        <button type="button" class="icon-btn flex items-center justify-center">
+                            <!-- Bell -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/>
+                                <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+                            </svg>
+                        </button>
+
+                    </div>
+
+                    <div class="h-10 w-[1px] bg-gray-100"></div>
+
+                    <a runat="server" href="~/Pages/User/MiPerfil.aspx" class="flex items-center gap-3 px-2 py-1 rounded-2xl border transition-all hover:bg-[rgba(245,245,245,.9)] cursor-pointer"
+                         style="background: rgba(245,245,245,.65); border-color: rgba(116,171,140,.18);">
+                        <div class="text-right">
+                            <p class="text-sm font-extrabold text-[var(--c-text)] leading-tight">
+                                <asp:Literal ID="litUserName" runat="server" Text="Representante"></asp:Literal>
+                            </p>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-tighter font-semibold">
+                                REFUGIO
+                            </p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-extrabold text-sm shadow-sm ring-2 ring-white overflow-hidden"
+                             style="background: var(--c-primary);">
+                            <asp:Literal ID="litInitial" runat="server" Text="R" />
+                        </div>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="p-8">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+            </main>
+
+        </div>
+    </div>
+</form>
+    <asp:ContentPlaceHolder ID="FooterContent" runat="server" />
+</body>
+</html>
